@@ -4,8 +4,14 @@
 
 int main() {
     int score;
-    printf("請輸入分數: ");
-    scanf("%d", &score);
+    while (1) {
+        printf("請輸入分數 (0-100): ");
+        scanf("%d", &score);
+        if (score >= 0 && score <= 100) {
+            break;
+        }
+        printf("輸入錯誤，分數超出 0-100 範圍，請重新輸入！\n");
+    }
 
     if (score >= 90) {
         printf("等第: A\n");
