@@ -6,8 +6,25 @@ int main() {
     int score;
     printf("叫块だ计: ");
     scanf("%d", &score);
-    printf("だ计琌: %d\n", score);
+
+    if (score >= 90) {
+        printf("单材: A\n");
+    }
+    else if (score >= 80) {
+        printf("单材: B\n");
+    }
+    else if (score >= 70) {
+        printf("单材: C\n");
+    }
+    else if (score >= 60) {
+        printf("单材: D\n");
+    }
+    else {
+        printf("单材: F\n");
+    }
+
     return 0;
 }
+
 
 
