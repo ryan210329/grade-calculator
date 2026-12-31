@@ -3,34 +3,51 @@
 #include <stdlib.h>
 
 int main() {
-    int score;
+    int score, count = 0, sum = 0, max_score = -1;
+
     while (1) {
-        printf("請輸入分數 (0-100): ");
+        printf("請輸入學生分數 (0-100，輸入 -1 結束): ");
         scanf("%d", &score);
-        if (score >= 0 && score <= 100) {
+
+        if (score == -1) {
             break;
         }
-        printf("輸入錯誤，分數超出 0-100 範圍，請重新輸入！\n");
+        if (score < 0 || score > 100) {
+            printf("分數超出 0-100，請重新輸入！\n");
+            continue;
+        }
+
+        if (score >= 90) {
+            printf("等第: A\n");
+        }
+        else if (score >= 80) {
+            printf("等第: B\n");
+        }
+        else if (score >= 70) {
+            printf("等第: C\n");
+        }
+        else if (score >= 60) {
+            printf("等第: D\n");
+        }
+        else {
+            printf("等第: F\n");
+        }
+
+        sum += score;
+        count++;
+        if (score > max_score) {
+            max_score = score;
+        }
     }
 
-    if (score >= 90) {
-        printf("等第: A\n");
-    }
-    else if (score >= 80) {
-        printf("等第: B\n");
-    }
-    else if (score >= 70) {
-        printf("等第: C\n");
-    }
-    else if (score >= 60) {
-        printf("等第: D\n");
+    if (count > 0) {
+        printf("全班平均分數: %.2f\n", (double)sum / count);
+        printf("最高分: %d\n", max_score);
     }
     else {
-        printf("等第: F\n");
+        printf("未輸入任何有效分數。\n");
     }
 
     return 0;
 }
-
-
 
